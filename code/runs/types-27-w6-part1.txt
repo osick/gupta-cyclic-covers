@@ -1,0 +1,1 @@
+n = 27, 14 runs, 4 classes (sizes 6 1 19 1), part 1 of 6: class sequences=4604600 types=34264109056 uncovered types=0

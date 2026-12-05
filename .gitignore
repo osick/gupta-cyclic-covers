@@ -1,0 +1,15 @@
+.mh/
+__pycache__/
+*.pyc
+lean/.lake/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+# scratch: binaries, logs of single runs
+tmp/
+# copies of other people's papers and pages: kept locally, listed in refs/SOURCES.md
+refs/engen-vatter-2021/
+refs/lecouturier-zmiaikou-2010/
+refs/prior-2026/

@@ -1,0 +1,2 @@
+# The cost ledger gets one line per run: when two branches both added lines, keep both.
+journal/runs.jsonl merge=union

@@ -1,0 +1,25 @@
+# mathharness project. Everything here is yours to edit.
+name = "gupta-cyclic-covers"
+
+# The statement(s) in blueprint/ that answer the problem. Several: any one of them, solid, is an answer.
+goal = ["main"]
+
+[problem]
+# The fingerprint of PROBLEM.md as you accepted it. Written by `mh problem accept`.
+sha256 = ""
+
+[run]
+# `mh run`: the agent program that works unattended, and what one run may spend.
+host = "claude"        # claude | codex | a host you define below
+hours = 2
+usd = 10
+cycle_minutes = 45     # one start of the program is stopped after this long
+model = ""             # empty: the program's default
+
+[lean]
+dir = "lean"
+allowed_axioms = ["propext", "Classical.choice", "Quot.sound"]
+
+# Another agent program, or other flags for a built-in one:
+# [hosts.myagent]
+# cmd = ["myagent", "--prompt", "{prompt}"]
