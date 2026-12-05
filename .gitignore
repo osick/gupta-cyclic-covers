@@ -13,3 +13,6 @@ tmp/
 refs/engen-vatter-2021/
 refs/lecouturier-zmiaikou-2010/
 refs/prior-2026/
+paper/*.pdf
+paper/*.synctex.gz
+lean/.mh-probe-*

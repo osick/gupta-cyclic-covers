@@ -14,8 +14,10 @@ is such a cover; here (a..b) is the run of consecutive letters from a to b. For 
 c = 3k + 1, for n = 4k + 3 take K = k and c = k + 1.
 
 **How far it is checked.** `mh status` in this folder prints the present state. On 2026-12-05: the proof in words
-passed blind reviews by AI agents; no mathematician has read it yet; a formalization in Lean is in progress
-(`lean/`). Exact computations that do not use the proof confirm the words for every odd n from 7 to 23.
+passed blind reviews by AI agents; the theorem on G(n, K, c) and the result for odd n are proved in Lean 4 with
+Mathlib (`lean/`, final statement `Gupta.gupta_odd` in `lean/Gupta/Main.lean`; no `sorry`, standard axioms only);
+no mathematician has read the proof in words yet. Exact computations that do not use the proof confirm the words
+for every odd n from 7 to 23. A draft of a short paper is in `paper/main.tex`.
 
 ## Where things are
 

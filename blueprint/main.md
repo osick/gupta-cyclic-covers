@@ -1,10 +1,11 @@
 ---
 kind: theorem
 title: "Gupta's conjecture for odd n: m(n) is at most (n^2 - 1)/2"
-uses: [cyclic-cover, cover-lemma]
+uses: [cyclic-cover, word-g, cover-lemma]
+lean: [Gupta.gupta_odd, Gupta.gupta_one_mod_four, Gupta.gupta_three_mod_four]
 ---
 
-For every odd $n \ge 3$ there is a cover ([[cyclic-cover]]) of length $(n^2 - 1)/2$; that is, $m(n) \le \lfloor n^2/2 \rfloor$. For $n \ge 5$ the word $G(n, K, c)$ of [[cover-lemma]] is such a cover, with $K = k$, $c = 3k + 1$ if $n = 4k + 1$ and $K = k$, $c = k + 1$ if $n = 4k + 3$:
+For every odd $n \ge 3$ there is a cover ([[cyclic-cover]]) of length $(n^2 - 1)/2$; that is, $m(n) \le \lfloor n^2/2 \rfloor$. For $n \ge 5$ the word $G(n, K, c)$ ([[word-g]]) of [[cover-lemma]] is such a cover, with $K = k$, $c = 3k + 1$ if $n = 4k + 1$ and $K = k$, $c = k + 1$ if $n = 4k + 3$:
 
 $$n = 4k + 1:\quad (3k{+}2\,..\,n)\ (1..n)^k\ (n{-}1\,..\,1)\ (n..1)^{k-1}\ (n\,..\,3k{+}1), \qquad n = 4k + 3:\quad (k{+}2\,..\,n)\ (1..n)^k\ (n{-}1\,..\,1)\ (n..1)^{k-1}\ (n\,..\,k{+}1).$$
 

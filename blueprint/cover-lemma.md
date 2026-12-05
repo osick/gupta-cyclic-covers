@@ -1,14 +1,15 @@
 ---
 kind: theorem
 title: "The word G(n, K, c) is a cover when (K + 1) n - c is at least floor(n^2/4)"
-uses: [cyclic-cover, run-word-criterion]
+uses: [cyclic-cover, word-g, run-word-criterion]
+lean: Gupta.G_isCyclicCover
 ---
 
 Write $(a..b)$ for the run $a, a+1, \dots, b$ if $a \le b$ and $a, a-1, \dots, b$ if $a > b$. Let $n \ge 2$, $K \ge 1$ and $c$ be integers with $1 \le c \le n - 1$ and
 
 $$(K + 1)\,n - c \;\ge\; \lfloor n^2/4 \rfloor .$$
 
-Then the cyclic word over the letters $1, \dots, n$
+Then the cyclic word over the letters $1, \dots, n$ ([[word-g]])
 
 $$G(n, K, c) = (c{+}1\,..\,n)\ (1..n)^K\ (n{-}1\,..\,1)\ (n..1)^{K-1}\ (n\,..\,c)$$
 
@@ -82,7 +83,7 @@ Found on 2026-12-05. The shortest words the theorem gives have $c = (K+1)n - \lf
 | $4k + 2$ | $k$ | $2k + 1$ | $n^2/2$ |
 | $4k + 3$ | $k$ | $k + 1$ | $(n^2 - 1)/2$ |
 
-For odd $n$ this is Gupta's bound: [[main]]. For $n = 4k + 2$ it is the bound that Lecouturier and Zmiaikou (2012) proved for all even $n$, with another word. For $n = 4k$ the choice would be $c = n$, which the theorem does not allow.
+For odd $n$ this is Gupta's bound: [[main]]. For $n = 4k + 2$ it is the bound that Lecouturier and Zmiaikou (2012) proved for all even $n$, with another word. For $n = 4k$ the choice would be $c = n$, which the theorem does not allow; the shortest word the theorem gives for $n = 4k$ is $G(n, k, n-1)$ of length $n^2/2 + 2$ (with $K = k$ the condition asks $c \le 4k$, so $c = n - 1$; $K < k$ is impossible and $K > k$ is longer).
 
 The inequality in Step 1 has no room to spare for these $c$: $\sum_i g(i)$ exceeds $\lfloor n^2/4 \rfloor$ by exactly 1, and that 1 comes from the single value $c$, the least value of $d_1$ and the greatest value missing from $a_0$.
 
