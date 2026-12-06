@@ -105,11 +105,10 @@ repositories.
 
 \section{Proof of Theorem~\ref{thm:G}}
 
-\emph{Length.} The $2K + 2$ runs have lengths $n - c$, then $n$ ($K$ times), $n - 1$, then $n$ ($K - 1$ times),
-and $n - c + 1$. The sum is $(2K + 2)\,n - 2c$.
-
+\begin{definition}
 We use two simple facts. A \emph{cyclic shift} of $p = (p_1, \dots, p_n)$ is a sequence
 $p_j, \dots, p_n, p_1, \dots, p_{j-1}$.
+\end{definition}
 
 \begin{lemma}\label{lem:shift}
 If a cyclic word $w$ covers some cyclic shift of $p$, then it covers $p$.
@@ -121,9 +120,13 @@ as $w' = w_1 w_2$ so that $p_j, \dots, p_n$ is a subsequence of $w_1$ and $p_1, 
 of $w_2$. Then $p$ is a subsequence of $w_2 w_1$, which is a rotation of $w$.
 \end{proof}
 
-A run $\run{a}{b}$ or $\run{b}{a}$ with $a \le b$ has \emph{range} $\{a, \dots, b\}$. A sequence of distinct
-letters \emph{fits} a run if its letters lie in the range of the run and it is monotone in the direction of the
-run; such a sequence is a subsequence of the run. So we have:
+\begin{definition}
+A run $\run{a}{b}$ or $\run{b}{a}$ with $a \le b$ has \emph{range} $\{a, \dots, b\}$. 
+A sequence of distinct letters \emph{fits} a run if its letters lie in the range of the run and it is monotone in the direction of the
+run; such a sequence is a subsequence of the run. 
+\end{definition}
+
+So we have:
 
 \begin{lemma}\label{lem:pieces}
 Let $w = R_1 R_2 \cdots R_S$ be a concatenation of runs. If a sequence $x$ of distinct letters can be cut into
@@ -221,19 +224,16 @@ the last run $d_1$ and the greatest value missing from the first run $a_0$.
 
 \section{Proof of Corollary~\ref{cor:odd}}
 
-$n = 3$: the rotations of $1\,3\,2\,3$ are $1323$, $3231$, $2313$, $3132$. The permutations $123$ and $132$ are
-subsequences of $1323$, the permutations $213$ and $231$ of $2313$, the permutation $312$ of $3132$ and $321$ of
-$3231$.
+\paragraph{Case $n = 3$:}the rotations of $1\,3\,2\,3$ are $1323$, $3231$, $2313$, $3132$. The permutations $123$ and $132$ are
+subsequences of $1323$, the permutations $213$ and $231$ of $2313$, the permutation $312$ of $3132$ and $321$ of $3231$.
 
-$n = 4k + 1$ with $k \ge 1$: put $K = k$ and $c = 3k + 1$. Then $1 \le c \le 4k = n - 1$ and
+\paragraph{Case $n = 4k + 1$ with $k \ge 1$:}put $K = k$ and $c = 3k + 1$. Then $1 \le c \le 4k = n - 1$ and
 $(K + 1)\,n - c = (k + 1)(4k + 1) - (3k + 1) = 4k^2 + 2k = \lfloor (16k^2 + 8k + 1)/4 \rfloor = \lfloor n^2/4 \rfloor$.
-By Theorem~\ref{thm:G}, $G(n, k, 3k + 1)$ is a cover of length
-$(2k + 2)(4k + 1) - 2(3k + 1) = 8k^2 + 4k = (n^2 - 1)/2$.
+By Theorem~\ref{thm:G}, $G(n, k, 3k + 1)$ is a cover of length $(2k + 2)(4k + 1) - 2(3k + 1) = 8k^2 + 4k = (n^2 - 1)/2$.
 
-$n = 4k + 3$ with $k \ge 1$: put $K = k$ and $c = k + 1$. Then $1 \le c \le n - 1$ and
+\paragraph{Case $n = 4k + 3$ with $k \ge 1$:}put $K = k$ and $c = k + 1$. Then $1 \le c \le n - 1$ and
 $(K + 1)\,n - c = (k + 1)(4k + 3) - (k + 1) = 4k^2 + 6k + 2 = \lfloor (16k^2 + 24k + 9)/4 \rfloor = \lfloor n^2/4 \rfloor$.
-By Theorem~\ref{thm:G}, $G(n, k, k + 1)$ is a cover of length
-$(2k + 2)(4k + 3) - 2(k + 1) = 8k^2 + 12k + 4 = (n^2 - 1)/2$. \qed
+By Theorem~\ref{thm:G}, $G(n, k, k + 1)$ is a cover of length $(2k + 2)(4k + 3) - 2(k + 1) = 8k^2 + 12k + 4 = (n^2 - 1)/2$. \qed
 
 \section{Checks by machine}
 
@@ -272,7 +272,7 @@ sharp \cite{lz}. By \cite{hunter}, $m(n) \ge n^2/2 - n^{7/4 + o(1)}$.
 \section*{Use of AI}
 
 The word $G(n, K, c)$ and the proof of Theorem~\ref{thm:G} were found on 5 December 2026 by an AI system (Claude,
-model Fable~5.2, by Anthropic) working in the research framework \emph{mathharness} at the author's direction:
+model Fable~5.2, by Anthropic) working in the research framework \emph{mathharness} \cite{mh} at the author's direction:
 first by exhaustive computer searches over words built from few runs, then by a proof for $n = 4k + 3$, then in
 the general form given here. The same system wrote the programs, the Lean formalization and the first draft of
 this text. The checks were: reviews of the written proof by separate instances of the model that saw only the
@@ -305,6 +305,8 @@ either of these.
 
 \bibitem{repo} Repository of this work: statements, proofs, programs, records of the checks and the Lean
   project, \url{https://github.com/osick/gupta-cyclic-covers}.
+
+\bibitem{mh} Repository of the underlying reserach framework used to solve the conjecture, \url{https://github.com/osick/mathharness}.
 
 \bibitem{seven} The shortest rosary on seven symbols, GitHub repository
   \texttt{DannyExperiments/seven-symbol-rosary}, version 1.0.0, 25 November 2026,

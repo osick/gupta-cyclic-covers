@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this result, please cite it as below."
+title: "Gupta's conjecture on cyclic words containing all permutations holds for odd n"
+type: dataset
+authors:
+  - family-names: Sick
+    given-names: Oliver
+license: MIT
+repository-code: "https://github.com/osick/gupta-cyclic-covers"
+date-released: "2026-12-06"
+keywords:
+  - combinatorics on words
+  - permutations
+  - superpatterns
+  - Lean
