@@ -1,0 +1,4 @@
+# n=7 L=19 by extension, k=3: from 6-covers of length 16 (reduced; or 15 with one letter doubled; or 14 with two doublings)
+DONE ext n=7 mode=2 k=3: base words=90572 words tested=35620690 covers=158
+158 data/x7-19-k3.txt
+27 data/c7-19.canon.txt

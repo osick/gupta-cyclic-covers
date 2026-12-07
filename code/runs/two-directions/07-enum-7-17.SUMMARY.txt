@@ -1,0 +1,1 @@
+enum 7 17: words tested in all parts: 2369512938  covers: 0  parts: 6

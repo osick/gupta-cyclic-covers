@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this result, please cite it as below."
-title: "Gupta's conjecture on cyclic words containing all permutations holds for odd n"
+title: "Proof of Gupta's conjecture on cyclic words containing all permutations for odd n"
 type: dataset
 authors:
   - family-names: Sick

@@ -17,12 +17,9 @@
 \newcommand{\run}[2]{(#1\,..\,#2)}
 \newcommand{\asc}{\operatorname{asc}}
 
-% DRAFT of 2026-12-05, written from the blueprint (blueprint/cover-lemma.md, blueprint/main.md).
-% For the author to complete: the author line and address, and the sentence on the author's own
-% reading of the proof in the section "Use of AI".
-\title{Gupta's conjecture on cyclic words containing all permutations\\ holds for odd $n$}
-\author{Oliver Sick}
-\date{Draft, 5 December 2026}
+\title{Proof of Gupta's conjecture on cyclic words containing all permutations for odd $n$}
+\author{Oliver Sick\\oliver.sick@gmail.com}
+\date{5 December 2026}
 
 \begin{document}
 \maketitle
@@ -30,9 +27,9 @@
 \begin{abstract}
 A cyclic word over the letters $1, \dots, n$ covers a permutation of $1, \dots, n$ if the permutation is a
 subsequence of some rotation of the word. Let $m(n)$ be the least length of a cyclic word that covers all $n!$
-permutations. H.~Gupta conjectured in 1981 that $m(n) \le n^2/2$. Lecouturier and Zmiaikou proved this for even
-$n$ in 2012 and obtained $m(n) < n^2/2 + n/4 - 1$ for odd $n$. We prove the conjecture for odd $n$: for every odd
-$n \ge 3$ we give an explicit cyclic word of length $(n^2 - 1)/2$ that covers all permutations. The proof is one
+permutations. A conjecture of H.~Gupta from 1981, in the form given to it by Lecouturier and Zmiaikou, says that
+$m(n) \le n^2/2$. Lecouturier and Zmiaikou proved this for even $n$ in 2012 and obtained
+$m(n) < n^2/2 + n/4 - 1$ for odd $n$. We prove the conjecture for odd $n$: for every odd $n \ge 3$ we give an explicit cyclic word of length $(n^2 - 1)/2$ that covers all permutations. The proof is one
 counting argument on the ascending blocks of a permutation read cyclically. The statement and the proof are
 formalized in Lean~4 with Mathlib.
 \end{abstract}
@@ -47,11 +44,12 @@ is a \emph{cover} if it covers all $n!$ permutations. Let $m(n)$ be the least le
 \cite{gupta} called a cover a \emph{rosary}: the letters are beads on a circle, and every permutation can be read
 by starting at some bead and going round once in the fixed direction, skipping beads freely.
 
-Gupta \cite{gupta} conjectured that $\lfloor n^2/2 \rfloor$ letters are enough; the conjecture is Problem~E22 in
-Guy's collection \cite{guy}. Lecouturier and Zmiaikou \cite{lz} proved $m(n) \le n^2/2$ for even $n$ and
-$m(n) < n^2/2 + n/4 - 1$ for odd $n$, and showed that $m(n) \sim n^2/2$. They also found covers of length $17$
-for $n = 6$ and $31$ for $n = 8$, so $\lfloor n^2/2 \rfloor$ is not always the exact value. The survey of Engen and
-Vatter \cite{ev} records the conjecture as proved for even $n$. The values $m(2), \dots, m(6) = 2, 4, 8, 12, 17$
+Gupta \cite{gupta} conjectured that the least length is exactly $\lfloor n^2/2 \rfloor$. Following Lecouturier
+and Zmiaikou \cite{lz}, we call the upper bound $m(n) \le n^2/2$ Gupta's conjecture; the conjecture is
+Problem~E22 in Guy's collection \cite{guy}. Lecouturier and Zmiaikou \cite{lz} proved $m(n) \le n^2/2$ for even
+$n$ and $m(n) < n^2/2 + n/4 - 1$ for odd $n$, and showed that $m(n) \sim n^2/2$. They also found covers of length
+$17$ for $n = 6$ and $31$ for $n = 8$, so $\lfloor n^2/2 \rfloor$ is not always the exact value and only the upper
+bound can hold in general. The survey of Engen and Vatter \cite{ev} records the conjecture as proved for even $n$. The values $m(2), \dots, m(6) = 2, 4, 8, 12, 17$
 are sequence A373728 in the OEIS \cite{oeis}.
 
 For $1 \le a \le b$ write $\run{a}{b}$ for the ascending run $a, a+1, \dots, b$ and $\run{b}{a}$ for the descending
@@ -98,15 +96,18 @@ The words of \cite{lz} for odd $n$ have the form $\run{1}{n}^{a}\,\run{1}{t}\,\r
 computation log of A.~Ever-Hadani \cite{eh} of August 2026 lists covers of length $(n^2 - 1)/2$ for
 $n = 7, 9, 11$, found by computer, and states that the proof for odd $n$ is open. A repository \cite{seven} of
 November 2026 reports $m(7) = 24$ from an exhaustive search for the lower bound; we have not checked that search.
-Hunter \cite{hunter} proved the lower bound $m(n) \ge n^2/2 - n^{7/4 + o(1)}$. We found no proof of the conjecture
+Hunter \cite[Section~5.3]{hunter} states the lower bound $m(n) \ge n^2/2 - n^{7/4 + o(1)}$ as a consequence of his
+bound for words that are not cyclic; the details are not written out there. We found no proof of the conjecture
 for odd $n$, or for an infinite family of odd $n$, in the literature; our search covered the works citing
 \cite{lz} and \cite{ev} in OpenAlex and Semantic Scholar, arXiv, the OEIS, MathOverflow and public GitHub
 repositories.
 
 \section{Proof of Theorem~\ref{thm:G}}
 
+We use two simple facts.
+
 \begin{definition}
-We use two simple facts. A \emph{cyclic shift} of $p = (p_1, \dots, p_n)$ is a sequence
+A \emph{cyclic shift} of $p = (p_1, \dots, p_n)$ is a sequence
 $p_j, \dots, p_n, p_1, \dots, p_{j-1}$.
 \end{definition}
 
@@ -169,8 +170,9 @@ exactly one block. So by \eqref{eq:cond}
 \[
   \sum_{i=1}^{y} g(i) \;=\; (n - c) + Kn + 1 \;=\; (K + 1)\,n - c + 1 \;\ge\; \lfloor n^2/4 \rfloor + 1 .
 \]
-On the other hand $xy = y(n - y) \le \lfloor n^2/4 \rfloor$. So $\sum_i g(i) > xy$, and some $i$ has $g(i) > x$,
-that is $g(i) \ge x + 1$. Fix such an $i$.
+On the other hand $xy = y(n - y) \le \lfloor n^2/4 \rfloor$, with equality exactly when $y = \lfloor n/2 \rfloor$
+or $y = \lceil n/2 \rceil$. So $\sum_i g(i) > xy$, and some $i$ has $g(i) > x$, that is $g(i) \ge x + 1$. Fix such
+an $i$.
 
 \emph{Step 2: the cut.} The cyclic order of the letters of $p$ is $\pi_i\, \sigma_i\, B_{i+1} \cdots B_{i-1}$, so
 \[
@@ -267,20 +269,32 @@ For $n = 17$ no word of length $144$ made of nine runs is a cover; the word $G(1
 
 The exact value of $m(n)$ is known for $n \le 6$ \cite{oeis} and reported for $n = 7$ \cite{seven}. We do not
 know whether $(n^2 - 1)/2$ is the exact value for odd $n \ge 9$. For $n = 6$ and $n = 8$ the bound $n^2/2$ is not
-sharp \cite{lz}. By \cite{hunter}, $m(n) \ge n^2/2 - n^{7/4 + o(1)}$.
+sharp \cite{lz}. The lower bound $m(n) \ge n^2/2 - n^{7/4 + o(1)}$ is stated in \cite[Section~5.3]{hunter}.
+
+Gupta \cite{gupta} made a second conjecture, for cyclic words that may be read in either direction: that the
+least length is then $\lfloor (3n^2 + 4)/8 \rfloor$. Hunter \cite[Section~5.3]{hunter} showed that this fails for
+all sufficiently large $n$. Gupta gives words of this length for $n \le 6$. An exhaustive computer search shows that the conjecture fails
+already for $n = 7$: there the least length is $19$, not $18$. The programs and the records of the runs are in the
+repository \cite{repo}.
 
 \section*{Use of AI}
 
-The word $G(n, K, c)$ and the proof of Theorem~\ref{thm:G} were found on 5 December 2026 by an AI system (Claude,
-model Fable~5.2, by Anthropic) working in the research framework \emph{mathharness} \cite{mh} at the author's direction:
-first by exhaustive computer searches over words built from few runs, then by a proof for $n = 4k + 3$, then in
-the general form given here. The same system wrote the programs, the Lean formalization and the first draft of
-this text. The checks were: reviews of the written proof by separate instances of the model that saw only the
-statement and the proof; the exact computations described above; and the Lean proof, which does not rely on
-either of these.
-% TO BE COMPLETED BY THE AUTHOR: a sentence on the author's own reading of the proof.
+The word $G(n, K, c)$ and the proof of Theorem~\ref{thm:G} were found on 5 December 2026 with the help of an AI
+system (Claude, model Fable~5.2, by Anthropic), which worked in the research framework \emph{mathharness}
+\cite{mh} at the author's direction:
+first by exhaustive computer searches over words built from few runs, 
+then by a proof for $n = 4k + 3$, 
+then in the general form given here. 
+The same system wrote the programs, the Lean formalization and the first draft of this text. 
+The checks were: 
+reviews of the written proof by separate instances of the model that saw only the
+statement and the proof; 
+the exact computations described above; 
+and the Lean proof, which does not rely on either of these. 
 
-\begin{thebibliography}{9}
+All statements and proofs and all other parts were proofread, edited and finalized by the author.
+
+\begin{thebibliography}{99}
 
 \bibitem{ev} M.~Engen and V.~Vatter, Containing all permutations, \emph{Amer.\ Math.\ Monthly} 128 (2021),
   4--24. arXiv:1810.08252.
@@ -300,18 +314,20 @@ either of these.
 \bibitem{lz} E.~Lecouturier and D.~Zmiaikou, On a conjecture of H.~Gupta, \emph{Discrete Math.} 312 (2012),
   1444--1452. arXiv:1009.5106.
 
+\bibitem{mh} O.~Sick, \emph{mathharness}, a framework for work on open problems with AI agents,
+  \url{https://github.com/osick/mathharness}.
+
 \bibitem{oeis} OEIS Foundation Inc., Sequence A373728, \emph{The On-Line Encyclopedia of Integer Sequences},
   \url{https://oeis.org/A373728}.
 
-\bibitem{repo} Repository of this work: statements, proofs, programs, records of the checks and the Lean
-  project, \url{https://github.com/osick/gupta-cyclic-covers}.
-
-\bibitem{mh} Repository of the underlying reserach framework used to solve the conjecture, \url{https://github.com/osick/mathharness}.
+\bibitem{repo} Repository of this work: statements, proofs, programs, records of the checks and the Lean project, 
+see \url{https://github.com/osick/gupta-cyclic-covers}.
 
 \bibitem{seven} The shortest rosary on seven symbols, GitHub repository
-  \texttt{DannyExperiments/seven-symbol-rosary}, version 1.0.0, 25 November 2026,
-  doi:10.5281/zenodo.24518488.
+  \texttt{DannyExperiments/seven-symbol-rosary}, version 1.0.0, 25 November 2026, doi:10.5281/zenodo.24518488.
 
 \end{thebibliography}
 
 \end{document}
+
+\typeout{get arXiv to do 4 passes: Label(s) may have changed. Rerun}

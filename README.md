@@ -19,6 +19,28 @@ Mathlib (`lean/`, final statement `Gupta.gupta_odd` in `lean/Gupta/Main.lean`; n
 no mathematician has read the proof in words yet. Exact computations that do not use the proof confirm the words
 for every odd n from 7 to 23. A draft of a short paper is in `paper/main.tex`.
 
+## How the result was found
+
+The work was done on 5 December 2026 by an AI system (Claude, model Fable 5.2) inside mathharness, at the author's
+direction. No learning method was trained; the steps were searches by computer and then a proof.
+
+1. Covers of length (n^2 - 1)/2 for n = 7 and 9 were found by simulated annealing over all words.
+2. For n = 11 and 13 the search was restricted to words built from few runs (a..b), and tested exhaustively.
+3. Two candidate forms for n = 4k + 3 came out of these words. One of them, close to the form of Lecouturier and
+   Zmiaikou, is a cover for n = 7, 11, 15, 19 and fails for n = 23. For n = 17 no word of nine runs works; the
+   cover has ten runs. This led to the word G(n, K, c).
+4. A proof for n = 4k + 3 was written and reviewed, then the general theorem on G(n, K, c), then the Lean proof.
+
+Searches that found nothing and families that failed are kept as statements in `blueprint/`
+(`family-2012-fails-17`, `family-a-fails-23`, `screen-nine-17`) and in the notes of `blueprint/main.md`.
+
+## A side result: Gupta's second conjecture fails at n = 7
+
+Gupta also conjectured that, when the circle may be read in both directions, the least length is
+floor((3n^2 + 4)/8). Hunter (2023) showed that this fails for all large n. An exhaustive search here (7 December
+2026) shows that it fails already for n = 7: the least length is 19, not 18. Programs and records:
+`code/two-directions/`. This computation is not a mathharness statement and was not reviewed.
+
 ## Where things are
 
 | Where | What |
@@ -26,6 +48,7 @@ for every odd n from 7 to 23. A draft of a short paper is in `paper/main.tex`.
 | `blueprint/` | Every statement with its proof: `cover-lemma.md` is the theorem on G(n, K, c), `main.md` the result for odd n. |
 | `checks/` | The record of every review and every re-run computation. |
 | `code/` | The programs behind the computations; `code/runs/` holds outputs of single long runs. |
+| `code/two-directions/` | The search for Gupta's second conjecture (both reading directions), n up to 7. |
 | `lean/` | The Lean project. |
 | `refs/SOURCES.md` | The literature and earlier public work. |
 | `PROBLEM.md` | The question and what was known. |

@@ -1,0 +1,1 @@
+DONE bx2 n=7 L=19 jmax=2 part 7 of 24: full words tested=46981 covers=2; branches left at depth: 17:366251913 18:27467780

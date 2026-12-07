@@ -1,0 +1,4 @@
+bx2 7 19 jmax 2, sum over 24 parts: full words tested: 2208065  covers (first-occurrence order): 703
+classes: 27
+direct search (bx2) and insertion method give the same classes for n=7 L=19
+So 6. Dez 23:34:04 CET 2026

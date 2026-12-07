@@ -1,0 +1,6 @@
+# n=7 L=18 by extension: k=3 from 6-covers of length 15 (reduced: 1910 classes; or length 14 with one letter doubled), k=4 from length 14; k>=5 impossible (would need length <=13)
+DONE ext n=7 mode=2 k=3: base words=2162 words tested=891982 covers=0
+DONE ext n=7 mode=2 k=4: base words=18 words tested=18018 covers=0
+0 data/x7-18.txt
+0 data/c7-18.canon.txt
+0 insgesamt

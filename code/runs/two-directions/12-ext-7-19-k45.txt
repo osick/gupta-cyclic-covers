@@ -1,0 +1,6 @@
+# n=7 L=19 by extension, part: k=5 from length 14; k=4 from length 15 (reduced or 14 doubled)
+DONE ext n=7 mode=2 k=5: base words=18 words tested=36036 covers=0
+DONE ext n=7 mode=2 k=4: base words=2162 words tested=2698878 covers=0
+0 data/x7-19-k4.txt
+0 data/x7-19-k5.txt
+0 insgesamt

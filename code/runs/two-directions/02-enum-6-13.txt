@@ -1,0 +1,5 @@
+DONE enum n=6 mode=2 L=13 part 0 of 1: words tested=1169168 covers=0
+
+real	0m0,323s
+user	0m0,323s
+sys	0m0,000s

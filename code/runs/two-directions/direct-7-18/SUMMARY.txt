@@ -1,0 +1,1 @@
+bx2 7 18 jmax 2, sum over 24 parts: branches left at depth 16: 670069315  at depth 17: 22478286  full words tested: 14175  covers: 0

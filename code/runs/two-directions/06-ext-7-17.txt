@@ -1,0 +1,4 @@
+# n=7 L=17 by extension: k=3 from the 18 classes of 6-covers of length 14 (k>=3 by pigeonhole, k<=3 since b(6)=14)
+DONE ext n=7 mode=2 k=3: base words=18 words tested=6552 covers=0
+0
+# L=16: k>=3 would need a 6-cover of length <=13: none
