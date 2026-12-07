@@ -15,13 +15,15 @@ c = 3k + 1, for n = 4k + 3 take K = k and c = k + 1.
 
 **How far it is checked.** `mh status` in this folder prints the present state. On 2026-12-05: the proof in words
 passed blind reviews by AI agents; the theorem on G(n, K, c) and the result for odd n are proved in Lean 4 with
-Mathlib (`lean/`, final statement `Gupta.gupta_odd` in `lean/Gupta/Main.lean`; no `sorry`, standard axioms only);
-no mathematician has read the proof in words yet. Exact computations that do not use the proof confirm the words
-for every odd n from 7 to 23. A draft of a short paper is in `paper/main.tex`.
+Mathlib (`lean/`, final statement `Gupta.gupta_odd` in `lean/Gupta/Main.lean`; no `sorry`, standard axioms only).
+On 2026-12-07 the author read the proofs in words of these two statements and signed them as correct
+(`checks/cover-lemma/`, `checks/main/`); no other mathematician has read them yet. Exact computations that do not
+use the proof confirm the words for every odd n from 7 to 23. A short paper is in `paper/main.pdf` (source
+`paper/main.tex`).
 
 ## How the result was found
 
-The work was done on 5 December 2026 by an AI system (Claude, model Fable 5.2) inside mathharness, at the author's
+The work was done December 2026 supported by Claude, model Fable 5.2, inside mathharness, at the author's
 direction. No learning method was trained; the steps were searches by computer and then a proof.
 
 1. Covers of length (n^2 - 1)/2 for n = 7 and 9 were found by simulated annealing over all words.

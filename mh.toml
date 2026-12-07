@@ -6,7 +6,7 @@ goal = ["main"]
 
 [problem]
 # The fingerprint of PROBLEM.md as you accepted it. Written by `mh problem accept`.
-sha256 = ""
+sha256 = "472d86c998f30db41687645d844445235c063cc129cf091d6fc8a8f67d1d37b4"
 
 [run]
 # `mh run`: the agent program that works unattended, and what one run may spend.
