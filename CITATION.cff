@@ -7,6 +7,7 @@ authors:
     given-names: Oliver
 license: MIT
 repository-code: "https://github.com/osick/gupta-cyclic-covers"
+doi: "10.5281/zenodo.25007485"
 date-released: "2026-12-06"
 keywords:
   - combinatorics on words

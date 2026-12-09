@@ -19,7 +19,7 @@ Mathlib (`lean/`, final statement `Gupta.gupta_odd` in `lean/Gupta/Main.lean`; n
 On 2026-12-07 the author read the proofs in words of these two statements and signed them as correct
 (`checks/cover-lemma/`, `checks/main/`); no other mathematician has read them yet. Exact computations that do not
 use the proof confirm the words for every odd n from 7 to 23. A short paper is in `paper/main.pdf` (source
-`paper/main.tex`).
+`paper/main.tex`); it is deposited at Zenodo, https://doi.org/10.5281/zenodo.25007485.
 
 ## How the result was found
 
